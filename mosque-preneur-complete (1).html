@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mosque-Preneur | Platform Pemberdayaan Ekonomi Masjid</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #1a5f3e;
+            --primary-light: #2a7f5e;
+            --primary-dark: #0f3d27;
+            --secondary: #d4af37;
+            --accent: #c27135;
+            --bg-light: #faf8f5;
+            --bg-dark: #0f2417;
+            --text-dark: #1a1a1a;
+            --text-light: #e8f4ef;
+            --text-gray: #666;
+            --border: #d4c5a9;
+            --success: #22c55e;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --card-shadow: 0 2px 8px rgba(26, 95, 62, 0.08);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Authentication Pages */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            padding: 2rem;
+        }
+
+        .auth-box {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .auth-logo {
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 95, 62, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26, 95, 62, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .auth-links {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .auth-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .auth-links a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            background: #fee;
+            color: var(--error);
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .success-message {
+            background: #efe;
+            color: var(--success);
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        /* Main App Layout */
+        .app-container {
+            display: none;
+        }
+
+        .app-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .app-logo {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .user-info {
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .user-badge {
+            background: var(--secondary);
+            color: var(--text-dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .btn-logout {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .app-main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            height: fit-content;
+            box-shadow: var(--card-shadow);
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-nav a {
+            display: block;
+            padding: 0.8rem 1rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            border-left: 4px solid var(--primary);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 2rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        th {
+            background: var(--bg-light);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #fafafa;
+        }
+
+        .btn-small {
+            padding: 0.4rem 1rem;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-edit {
+            background: var(--primary);
+            color: white;
+            margin-right: 0.5rem;
+        }
+
+        .btn-delete {
+            background: var(--error);
+            color: white;
+        }
+
+        .btn-add {
+            background: var(--secondary);
+            color: var(--text-dark);
+            padding: 0.8rem 1.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-gray);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 95, 62, 0.1);
+        }
+
+        .progress-bar {
+            background: #e5e7eb;
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            height: 100%;
+            transition: width 0.5s;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-gray);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Public Landing Page */
+        .landing-page {
+            display: none;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(26, 95, 62, 0.95) 0%, rgba(42, 127, 94, 0.9) 100%);
+            padding: 6rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: 3.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-cta-primary {
+            background: var(--secondary);
+            color: var(--text-dark);
+        }
+
+        .btn-cta-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .features {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .app-main {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                position: static;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Login Page -->
+    <div id="loginPage" class="auth-container">
+        <div class="auth-box">
+            <div class="auth-logo">🕌 Mosque-Preneur</div>
+            <div class="auth-subtitle">Masuk ke Platform</div>
+            
+            <div id="loginError" class="error-message"></div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Masuk</button>
+            </form>
+            
+            <div class="auth-links">
+                <p>Belum punya akun? <a href="#" onclick="showPage('registerPage')">Daftar</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="registerPage" class="auth-container hidden">
+        <div class="auth-box">
+            <div class="auth-logo">🕌 Mosque-Preneur</div>
+            <div class="auth-subtitle">Buat Akun Baru</div>
+            
+            <div id="registerError" class="error-message"></div>
+            <div id="registerSuccess" class="success-message"></div>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="registerPassword" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label>Konfirmasi Password</label>
+                    <input type="password" id="registerPasswordConfirm" required minlength="6">
+                </div>
+                <button type="submit" class="btn btn-primary">Daftar</button>
+            </form>
+            
+            <div class="auth-links">
+                <p>Sudah punya akun? <a href="#" onclick="showPage('loginPage')">Masuk</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App (Admin/User Dashboard) -->
+    <div id="appContainer" class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="app-logo">🕌 Mosque-Preneur</div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <span id="userName"></span>
+                        <span id="userRole" class="user-badge"></span>
+                    </div>
+                    <button class="btn-logout" onclick="logout()">Keluar</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="app-main">
+            <aside class="sidebar">
+                <ul class="sidebar-nav" id="sidebarNav">
+                    <!-- Navigation will be dynamically loaded based on role -->
+                </ul>
+            </aside>
+
+            <main class="main-content">
+                <!-- Dashboard Page -->
+                <div id="dashboardPage" class="content-page">
+                    <div class="page-header">
+                        <h1 class="page-title">Dashboard</h1>
+                        <p class="page-subtitle">Ringkasan aktivitas platform</p>
+                    </div>
+
+                    <div class="stats-grid" id="statsGrid">
+                        <!-- Stats will be loaded dynamically -->
+                    </div>
+
+                    <div class="card">
+                        <h2 class="card-title">Program Berjalan</h2>
+                        <div id="programsList">
+                            <!-- Programs will be loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Programs Management (Admin) -->
+                <div id="programsPage" class="content-page hidden">
+                    <div class="page-header">
+                        <h1 class="page-title">Kelola Program</h1>
+                        <p class="page-subtitle">Tambah, edit, dan hapus program</p>
+                    </div>
+
+                    <button class="btn btn-add" onclick="openProgramModal()">+ Tambah Program</button>
+
+                    <div class="card">
+                        <div class="table-container">
+                            <table id="programsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Nama Program</th>
+                                        <th>Tipe</th>
+                                        <th>Target</th>
+                                        <th>Progress</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="programsTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Management (Admin) -->
+                <div id="usersPage" class="content-page hidden">
+                    <div class="page-header">
+                        <h1 class="page-title">Kelola Pengguna</h1>
+                        <p class="page-subtitle">Manajemen akun pengguna</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nama</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Terdaftar</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Site Settings (Admin) -->
+                <div id="siteSettingsPage" class="content-page hidden">
+                    <div class="page-header">
+                        <h1 class="page-title">Pengaturan Website</h1>
+                        <p class="page-subtitle">Edit informasi dan konten website</p>
+                    </div>
+
+                    <div class="card">
+                        <form id="siteSettingsForm">
+                            <div class="form-group">
+                                <label>Nama Website</label>
+                                <input type="text" id="siteName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Tagline</label>
+                                <input type="text" id="siteTagline" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Deskripsi</label>
+                                <textarea id="siteDescription" rows="4"></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Email Kontak</label>
+                                    <input type="email" id="siteEmail">
+                                </div>
+                                <div class="form-group">
+                                    <label>Telepon</label>
+                                    <input type="tel" id="sitePhone">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Alamat</label>
+                                <textarea id="siteAddress" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- User Settings -->
+                <div id="userSettingsPage" class="content-page hidden">
+                    <div class="page-header">
+                        <h1 class="page-title">Pengaturan Akun</h1>
+                        <p class="page-subtitle">Kelola informasi pribadi Anda</p>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="card-title">Informasi Profil</h2>
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label>Nama Lengkap</label>
+                                <input type="text" id="profileName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="profileEmail" readonly>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Simpan Profil</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="card-title">Ubah Password</h2>
+                        <form id="passwordForm">
+                            <div class="form-group">
+                                <label>Password Lama</label>
+                                <input type="password" id="oldPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Password Baru</label>
+                                <input type="password" id="newPassword" required minlength="6">
+                            </div>
+                            <div class="form-group">
+                                <label>Konfirmasi Password Baru</label>
+                                <input type="password" id="newPasswordConfirm" required minlength="6">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Ubah Password</button>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Program Modal -->
+    <div id="programModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="programModalTitle">Tambah Program</h2>
+                <button class="btn-close" onclick="closeProgramModal()">&times;</button>
+            </div>
+            <form id="programForm">
+                <input type="hidden" id="programId">
+                <div class="form-group">
+                    <label>Nama Program</label>
+                    <input type="text" id="programName" required>
+                </div>
+                <div class="form-group">
+                    <label>Tipe Program</label>
+                    <select id="programType" class="form-group input" style="width: 100%; padding: 0.9rem 1rem; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 1rem;">
+                        <option value="usaha">Usaha Mikro</option>
+                        <option value="pelatihan">Pelatihan</option>
+                        <option value="pemberdayaan">Pemberdayaan</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Modal/Peserta</label>
+                        <input type="number" id="programCurrent" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Target</label>
+                        <input type="number" id="programTarget" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Deskripsi</label>
+                    <textarea id="programDescription" rows="4"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Simpan Program</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage using LocalStorage
+        const Storage = {
+            get(key) {
+                const data = localStorage.getItem(key);
+                return data ? JSON.parse(data) : null;
+            },
+            set(key, value) {
+                localStorage.setItem(key, JSON.stringify(value));
+            },
+            remove(key) {
+                localStorage.removeItem(key);
+            }
+        };
+
+        // Initialize default data
+        function initializeApp() {
+            if (!Storage.get('users')) {
+                Storage.set('users', []);
+            }
+            if (!Storage.get('programs')) {
+                Storage.set('programs', []);
+            }
+            if (!Storage.get('siteSettings')) {
+                Storage.set('siteSettings', {
+                    name: 'Mosque-Preneur',
+                    tagline: 'Platform Pemberdayaan Ekonomi Masjid Al-Mutaqin',
+                    description: 'Platform digital pemberdayaan ekonomi dan remaja berbasis masjid yang mengintegrasikan nilai-nilai Islam dengan teknologi modern.',
+                    email: 'info@mosquepreneur.id',
+                    phone: '+62 123 456 789',
+                    address: 'Masjid Al-Mutaqin, Garut, Jawa Barat'
+                });
+            }
+        }
+
+        // Authentication Functions
+        function showPage(pageId) {
+            document.querySelectorAll('.auth-container, .app-container').forEach(el => el.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+        }
+
+        function showError(elementId, message) {
+            const el = document.getElementById(elementId);
+            el.textContent = message;
+            el.style.display = 'block';
+            setTimeout(() => el.style.display = 'none', 5000);
+        }
+
+        function showSuccess(elementId, message) {
+            const el = document.getElementById(elementId);
+            el.textContent = message;
+            el.style.display = 'block';
+            setTimeout(() => el.style.display = 'none', 5000);
+        }
+
+        // Register
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const passwordConfirm = document.getElementById('registerPasswordConfirm').value;
+            
+            if (password !== passwordConfirm) {
+                showError('registerError', 'Password tidak cocok!');
+                return;
+            }
+            
+            const users = Storage.get('users') || [];
+            
+            if (users.find(u => u.email === email)) {
+                showError('registerError', 'Email sudah terdaftar!');
+                return;
+            }
+            
+            const newUser = {
+                id: Date.now(),
+                name,
+                email,
+                password,
+                role: 'user',
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            Storage.set('users', users);
+            
+            showSuccess('registerSuccess', 'Registrasi berhasil! Silakan login.');
+            setTimeout(() => showPage('loginPage'), 2000);
+        });
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const users = Storage.get('users') || [];
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (!user) {
+                showError('loginError', 'Email atau password salah!');
+                return;
+            }
+            
+            Storage.set('currentUser', user);
+            loadApp();
+        });
+
+        // Logout
+        function logout() {
+            Storage.remove('currentUser');
+            showPage('loginPage');
+        }
+
+        // Load App
+        function loadApp() {
+            const currentUser = Storage.get('currentUser');
+            if (!currentUser) {
+                showPage('loginPage');
+                return;
+            }
+            
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userRole').textContent = currentUser.role.toUpperCase();
+            
+            // Load navigation based on role
+            const nav = document.getElementById('sidebarNav');
+            if (currentUser.role === 'admin') {
+                nav.innerHTML = `
+                    <li><a href="#" class="active" onclick="showContent('dashboardPage')">Dashboard</a></li>
+                    <li><a href="#" onclick="showContent('programsPage')">Kelola Program</a></li>
+                    <li><a href="#" onclick="showContent('usersPage')">Kelola Pengguna</a></li>
+                    <li><a href="#" onclick="showContent('siteSettingsPage')">Pengaturan Website</a></li>
+                    <li><a href="#" onclick="showContent('userSettingsPage')">Pengaturan Akun</a></li>
+                `;
+            } else {
+                nav.innerHTML = `
+                    <li><a href="#" class="active" onclick="showContent('dashboardPage')">Dashboard</a></li>
+                    <li><a href="#" onclick="showContent('userSettingsPage')">Pengaturan Akun</a></li>
+                `;
+            }
+            
+            showPage('appContainer');
+            loadDashboard();
+        }
+
+        // Show Content Page
+        function showContent(pageId) {
+            document.querySelectorAll('.content-page').forEach(p => p.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+            
+            // Update active nav
+            document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Load specific page data
+            if (pageId === 'programsPage') loadProgramsPage();
+            if (pageId === 'usersPage') loadUsersPage();
+            if (pageId === 'siteSettingsPage') loadSiteSettings();
+            if (pageId === 'userSettingsPage') loadUserSettings();
+        }
+
+        // Dashboard
+        function loadDashboard() {
+            const programs = Storage.get('programs') || [];
+            const users = Storage.get('users') || [];
+            
+            const totalFunds = programs
+                .filter(p => p.type === 'usaha')
+                .reduce((sum, p) => sum + parseInt(p.current || 0), 0);
+            
+            const activePrograms = programs.filter(p => 
+                (parseInt(p.current) / parseInt(p.target)) < 1
+            ).length;
+            
+            const completedTrainings = programs.filter(p => 
+                p.type === 'pelatihan' && (parseInt(p.current) / parseInt(p.target)) >= 1
+            ).length;
+            
+            document.getElementById('statsGrid').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-value">Rp ${(totalFunds / 1000000).toFixed(1)} Jt</div>
+                    <div class="stat-label">Total Dana Produktif</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${activePrograms}</div>
+                    <div class="stat-label">Program Aktif</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${completedTrainings}</div>
+                    <div class="stat-label">Pelatihan Selesai</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${users.length}</div>
+                    <div class="stat-label">Total Pengguna</div>
+                </div>
+            `;
+            
+            // Load programs list
+            if (programs.length === 0) {
+                document.getElementById('programsList').innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📋</div>
+                        <p>Belum ada program. Admin dapat menambahkan program baru.</p>
+                    </div>
+                `;
+            } else {
+                document.getElementById('programsList').innerHTML = programs.map(p => {
+                    const progress = (parseInt(p.current) / parseInt(p.target)) * 100;
+                    return `
+                        <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f0f0f0;">
+                            <h4 style="color: var(--primary); margin-bottom: 0.5rem;">${p.name}</h4>
+                            <p style="color: var(--text-gray); font-size: 0.9rem; margin-bottom: 0.5rem;">
+                                ${p.type === 'usaha' ? 'Modal' : 'Peserta'}: ${parseInt(p.current).toLocaleString()} • Target: ${parseInt(p.target).toLocaleString()}
+                            </p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${progress}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // Programs Management
+        function loadProgramsPage() {
+            const programs = Storage.get('programs') || [];
+            const tbody = document.getElementById('programsTableBody');
+            
+            if (programs.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 3rem; color: var(--text-gray);">
+                            Belum ada program. Klik "Tambah Program" untuk memulai.
+                        </td>
+                    </tr>
+                `;
+            } else {
+                tbody.innerHTML = programs.map(p => {
+                    const progress = (parseInt(p.current) / parseInt(p.target)) * 100;
+                    return `
+                        <tr>
+                            <td>${p.name}</td>
+                            <td>${p.type.charAt(0).toUpperCase() + p.type.slice(1)}</td>
+                            <td>${parseInt(p.target).toLocaleString()}</td>
+                            <td>${progress.toFixed(0)}%</td>
+                            <td>
+                                <button class="btn-small btn-edit" onclick="editProgram(${p.id})">Edit</button>
+                                <button class="btn-small btn-delete" onclick="deleteProgram(${p.id})">Hapus</button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        // Program Modal Functions
+        function openProgramModal(programId = null) {
+            document.getElementById('programModal').style.display = 'flex';
+            document.getElementById('programForm').reset();
+            
+            if (programId) {
+                const programs = Storage.get('programs');
+                const program = programs.find(p => p.id === programId);
+                
+                document.getElementById('programModalTitle').textContent = 'Edit Program';
+                document.getElementById('programId').value = program.id;
+                document.getElementById('programName').value = program.name;
+                document.getElementById('programType').value = program.type;
+                document.getElementById('programCurrent').value = program.current;
+                document.getElementById('programTarget').value = program.target;
+                document.getElementById('programDescription').value = program.description || '';
+            } else {
+                document.getElementById('programModalTitle').textContent = 'Tambah Program';
+            }
+        }
+
+        function closeProgramModal() {
+            document.getElementById('programModal').style.display = 'none';
+        }
+
+        function editProgram(id) {
+            openProgramModal(id);
+        }
+
+        function deleteProgram(id) {
+            if (confirm('Yakin ingin menghapus program ini?')) {
+                const programs = Storage.get('programs');
+                Storage.set('programs', programs.filter(p => p.id !== id));
+                loadProgramsPage();
+                loadDashboard();
+            }
+        }
+
+        document.getElementById('programForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const programs = Storage.get('programs') || [];
+            const id = document.getElementById('programId').value;
+            
+            const programData = {
+                id: id ? parseInt(id) : Date.now(),
+                name: document.getElementById('programName').value,
+                type: document.getElementById('programType').value,
+                current: document.getElementById('programCurrent').value,
+                target: document.getElementById('programTarget').value,
+                description: document.getElementById('programDescription').value,
+                updatedAt: new Date().toISOString()
+            };
+            
+            if (id) {
+                const index = programs.findIndex(p => p.id === parseInt(id));
+                programs[index] = programData;
+            } else {
+                programData.createdAt = new Date().toISOString();
+                programs.push(programData);
+            }
+            
+            Storage.set('programs', programs);
+            closeProgramModal();
+            loadProgramsPage();
+            loadDashboard();
+        });
+
+        // Users Management
+        function loadUsersPage() {
+            const users = Storage.get('users') || [];
+            const tbody = document.getElementById('usersTableBody');
+            
+            tbody.innerHTML = users.map(u => `
+                <tr>
+                    <td>${u.name}</td>
+                    <td>${u.email}</td>
+                    <td><span class="user-badge">${u.role.toUpperCase()}</span></td>
+                    <td>${new Date(u.createdAt).toLocaleDateString('id-ID')}</td>
+                    <td>
+                        <button class="btn-small btn-edit" onclick="toggleUserRole(${u.id})">
+                            ${u.role === 'admin' ? 'Jadikan User' : 'Jadikan Admin'}
+                        </button>
+                        ${u.id !== Storage.get('currentUser').id ? 
+                            `<button class="btn-small btn-delete" onclick="deleteUser(${u.id})">Hapus</button>` : ''}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function toggleUserRole(userId) {
+            const users = Storage.get('users');
+            const user = users.find(u => u.id === userId);
+            user.role = user.role === 'admin' ? 'user' : 'admin';
+            Storage.set('users', users);
+            loadUsersPage();
+        }
+
+        function deleteUser(userId) {
+            if (confirm('Yakin ingin menghapus pengguna ini?')) {
+                const users = Storage.get('users');
+                Storage.set('users', users.filter(u => u.id !== userId));
+                loadUsersPage();
+            }
+        }
+
+        // Site Settings
+        function loadSiteSettings() {
+            const settings = Storage.get('siteSettings');
+            document.getElementById('siteName').value = settings.name;
+            document.getElementById('siteTagline').value = settings.tagline;
+            document.getElementById('siteDescription').value = settings.description;
+            document.getElementById('siteEmail').value = settings.email;
+            document.getElementById('sitePhone').value = settings.phone;
+            document.getElementById('siteAddress').value = settings.address;
+        }
+
+        document.getElementById('siteSettingsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const settings = {
+                name: document.getElementById('siteName').value,
+                tagline: document.getElementById('siteTagline').value,
+                description: document.getElementById('siteDescription').value,
+                email: document.getElementById('siteEmail').value,
+                phone: document.getElementById('sitePhone').value,
+                address: document.getElementById('siteAddress').value
+            };
+            
+            Storage.set('siteSettings', settings);
+            alert('Pengaturan website berhasil disimpan!');
+        });
+
+        // User Settings
+        function loadUserSettings() {
+            const currentUser = Storage.get('currentUser');
+            document.getElementById('profileName').value = currentUser.name;
+            document.getElementById('profileEmail').value = currentUser.email;
+        }
+
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const currentUser = Storage.get('currentUser');
+            const users = Storage.get('users');
+            
+            currentUser.name = document.getElementById('profileName').value;
+            
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            users[userIndex] = currentUser;
+            
+            Storage.set('currentUser', currentUser);
+            Storage.set('users', users);
+            
+            document.getElementById('userName').textContent = currentUser.name;
+            alert('Profil berhasil diperbarui!');
+        });
+
+        document.getElementById('passwordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const oldPassword = document.getElementById('oldPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const newPasswordConfirm = document.getElementById('newPasswordConfirm').value;
+            
+            const currentUser = Storage.get('currentUser');
+            
+            if (oldPassword !== currentUser.password) {
+                alert('Password lama salah!');
+                return;
+            }
+            
+            if (newPassword !== newPasswordConfirm) {
+                alert('Password baru tidak cocok!');
+                return;
+            }
+            
+            const users = Storage.get('users');
+            currentUser.password = newPassword;
+            
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            users[userIndex] = currentUser;
+            
+            Storage.set('currentUser', currentUser);
+            Storage.set('users', users);
+            
+            alert('Password berhasil diubah!');
+            document.getElementById('passwordForm').reset();
+        });
+
+        // Initialize app on load
+        initializeApp();
+        
+        // Check if user is logged in
+        const currentUser = Storage.get('currentUser');
+        if (currentUser) {
+            loadApp();
+        } else {
+            showPage('loginPage');
+        }
+    </script>
+</body>
+</html>
